@@ -1,0 +1,66 @@
+/* My Pilot Plan, the page before we open. Same look as the site: a pilot's printed checklist, marked up with a pen.
+   Red is Ask, and nothing else. Blue is the pen. One hue, 226. */
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url(font.woff2) format("woff2"); }
+:root {
+  --ink: hsl(226 77% 20%); --soft: hsl(226 34% 40%); --line: hsl(226 49% 87%); --halo: hsl(226 100% 91%); --sky: hsl(226 83% 96%); --paper: #fff; --go: hsl(226 83% 48%); --ask: #d90f1f; --ask2: #b90b19;
+  --t-xs: .875rem; --t-s: 1rem; --t-m: 1.125rem; --t-l: 1.25rem; --t-xl: 1.5625rem; --t-3xl: 2.375rem; --t-hero: clamp(2.6875rem, 13.4vw, 3.625rem);
+  --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s7: 28px; --s8: 32px; --s10: 40px; --s12: 48px; --r1: 8px; --r2: 14px; --r3: 20px;
+  --g-sky: linear-gradient(hsl(226 90% 89%), hsl(226 90% 90.5%) 18%, hsl(226 90% 93.5%) 45%, hsl(226 88% 96.5%) 72%, hsl(226 85% 98%));
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  /* one column of at most 30rem on a phone or a tablet */
+  --pad: max(20px, calc(50% - 15rem));
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: var(--t-m)/1.45 "Instrument Sans", system-ui, sans-serif; font-synthesis: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+h1, h2, h3, p, ol { margin: 0; padding: 0; } ol { list-style: none; }
+h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; } p { text-wrap: pretty; }
+h2 { font-size: var(--t-3xl); letter-spacing: -.03em; } h3 { font-size: var(--t-l); letter-spacing: -.01em; }
+.lead { font-size: var(--t-l); line-height: 1.4; }
+a { color: var(--go); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; border-radius: var(--r1); } ::selection { background: var(--halo); }
+
+/* first screen: the airplane on the ramp, the question, the red button. The next part shows a little at the bottom */
+.start { min-height: calc(100svh - 72px); display: grid; grid-template-rows: auto minmax(104px, 1fr) auto auto; padding-bottom: var(--s6); overflow: hidden; }
+.mast { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 0 var(--pad); min-height: 56px; }
+.name { font-weight: 700; letter-spacing: -.01em; } .soon { font-size: var(--t-s); color: hsl(226 50% 28%); }
+.ramp { position: relative; margin: -56px 0 22px; padding: 56px max(0px, calc(50% - 15rem)) 0; display: flex; flex-direction: column; justify-content: flex-end; background: var(--g-sky); overflow: hidden; border-bottom: 2px solid var(--ink); }
+.land { position: absolute; left: 0; bottom: 0; width: 100%; height: 46%; } .far { fill: hsl(226 79% 88%); } .close { fill: hsl(226 77% 82%); }
+.side { position: relative; display: block; width: 92%; height: auto; margin: 0 0 -3px 5%; }
+.say { padding: 0 var(--pad); } h1 { font-size: var(--t-hero); letter-spacing: -.038em; line-height: .98; } .lede { font-size: var(--t-l); margin-top: var(--s3); color: var(--soft); }
+.askbox { display: grid; gap: var(--s3); margin: var(--s4) var(--pad) 0; color: inherit; text-decoration: none; touch-action: manipulation; border-radius: var(--r2); }
+.q { position: relative; justify-self: start; max-width: 100%; font-size: var(--t-l); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; padding: 10px var(--s4); background: var(--halo); border-radius: var(--r3); } .q::after { content: ""; position: absolute; left: 24px; bottom: -8px; border: 9px solid transparent; border-width: 9px 9px 0 0; border-top-color: var(--halo); }
+.ask { display: grid; place-items: center; min-height: 66px; border-radius: var(--r2); background: var(--ask); color: #fff; font-size: var(--t-xl); font-weight: 700; transition: transform .16s var(--ease), background .16s; } .askbox:active .ask { transform: scale(.975); }
+
+/* the answer: five steps on paper. They are advice, not buttons, so they carry numbers and no boxes */
+.plan { background: var(--sky); padding: var(--s7) var(--pad) var(--s12); display: grid; gap: var(--s6); }
+.tell { display: grid; gap: var(--s3); }
+.paper { position: relative; margin: 0 -8px 7px; background: var(--paper); padding: var(--s2) 20px var(--s4) var(--s7); filter: drop-shadow(0 1px 1px hsl(226 77% 20% / .22)) drop-shadow(0 12px 18px hsl(226 77% 20% / .13)); }
+.paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: conic-gradient(from -45deg at bottom, #fff 90deg, #0000 0) 50% 0/14px 7.5px repeat-x; }
+.paper li { display: flex; gap: var(--s6); padding: var(--s4) 0; border-bottom: 1px solid var(--line); } .paper li:last-child { border: 0; } .paper p { margin-top: 4px; color: var(--soft); }
+.n { position: relative; flex: none; align-self: flex-start; width: .62em; text-align: center; font-size: var(--t-3xl); font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ring { position: absolute; left: -58%; top: -21%; width: 216%; height: 142%; overflow: visible; pointer-events: none; } .ring path { fill: none; stroke: var(--go); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; }
+.know { display: grid; gap: var(--s3); }
+
+.open { padding: var(--s10) var(--pad) var(--s12); display: grid; gap: var(--s3); } .open a { display: inline-block; padding: 10px 0; margin: -10px 0; font-weight: 600; }
+footer { padding: var(--s6) var(--pad) calc(var(--s8) + env(safe-area-inset-bottom)); display: grid; gap: var(--s2); font-size: var(--t-s); color: var(--soft); border-top: 1px solid var(--line); }
+
+@media (hover: hover) { .askbox:hover .ask { background: var(--ask2); } }
+/* a press on Ask slides down to the answer, and the pen circles where to begin */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .plan:target .ring path { animation: pen .7s .55s cubic-bezier(.5, 0, .3, 1) both; } @keyframes pen { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } } }
+@media (max-width: 22.4375em) { :root { --t-m: 1.0625rem; --t-l: 1.125rem; --t-3xl: 2rem; } .paper li { gap: var(--s4); } }
+
+/* a laptop, and a phone on its side: words left, airplane right */
+@media (min-width: 62.5em), (min-width: 40em) and (max-height: 31.25em) {
+  :root { --col: 360px; --pad: max(24px, calc(50% - 560px)); }
+  .start { display: block; position: relative; min-height: min(calc(100svh - 72px), 780px); padding-bottom: var(--s8); }
+  .ramp { position: absolute; inset: 0; margin: 0; padding: 0; } .land { height: 34%; }
+  .side { width: min(calc(100% - var(--col) - var(--pad) - 48px), 740px); margin: 0 max(24px, calc(50% - 640px)) -3px auto; }
+  .say, .askbox { position: relative; z-index: 1; width: var(--col); margin-left: var(--pad); } .say { padding: 0; }
+  .plan { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s6) var(--s12); padding-top: var(--s12); padding-bottom: 64px; }
+  .paper { grid-area: 1/2/3/3; margin: 0 0 7px; align-self: start; } .know { align-content: start; }
+  .open p, footer p { max-width: 40rem; }
+}
+@media (min-width: 62.5em) { :root { --col: 440px; --pad: max(48px, calc(50% - 560px)); --t-hero: 4.5rem; --t-3xl: 2.875rem; } .mast { min-height: 72px; } .say { padding-top: clamp(8px, 7svh, 80px); } .paper { padding: var(--s4) var(--s8) var(--s6) var(--s10); } .paper li { padding: 20px 0; } }
+@media (min-width: 40em) and (max-height: 31.25em) { :root { --t-hero: 2.6875rem; } .ask { min-height: 56px; } }
+@media print { .start { min-height: 0; } .paper { filter: none; } .paper::after { display: none; } }
