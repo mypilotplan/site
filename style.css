@@ -23,7 +23,7 @@ a { color: var(--go); text-underline-offset: 3px; }
 /* first screen: the airplane on the ramp, the question, the red button. The next part shows a little at the bottom */
 .start { min-height: calc(100svh - 72px); display: grid; grid-template-rows: auto minmax(104px, 1fr) auto auto; padding-bottom: var(--s6); overflow: hidden; }
 .mast { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 0 var(--pad); min-height: 56px; }
-.name { font-weight: 700; letter-spacing: -.01em; } .soon { font-size: var(--t-s); color: hsl(226 50% 28%); }
+.name { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -.01em; } .name img { flex: none; margin-left: -4px; } .soon { font-size: var(--t-s); color: hsl(226 50% 28%); }
 .ramp { position: relative; margin: -56px 0 22px; padding: 56px max(0px, calc(50% - 15rem)) 0; display: flex; flex-direction: column; justify-content: flex-end; background: var(--g-sky); overflow: hidden; border-bottom: 2px solid var(--ink); }
 .land { position: absolute; left: 0; bottom: 0; width: 100%; height: 46%; } .far { fill: hsl(226 79% 88%); } .close { fill: hsl(226 77% 82%); }
 .side { position: relative; display: block; width: 92%; height: auto; margin: 0 0 -3px 5%; }
