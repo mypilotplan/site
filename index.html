@@ -17,7 +17,7 @@
 <body>
 <main>
 <div class="start">
-  <div class="mast"><b class="name"><img src="img/logo.svg" width="44" height="44" alt="">My Pilot Plan</b><span class="soon">Opening soon</span></div>
+  <div class="mast"><b class="name"><img src="img/logo.svg" width="44" height="44" alt="">My Pilot Plan</b><a class="soon" href="#join">Join the waitlist</a></div>
   <div class="ramp"><svg class="land" viewBox="0 0 390 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 120V78l22-3 10-17 62-2 9 13 20 4 34 2 14-9 24-1 8 9 60 3 9-25 7-3 46-1 8 19 12 6 45 3V120z"/><path class="close" d="M0 120V97l58-4 34 6 40-2 16-13 40-1 14 13 56 4 44-7 40 3 48-4v28z"/></svg><img class="side" src="img/side.webp" width="1240" height="412" alt="A small white airplane with a blue stripe" fetchpriority="high"></div>
   <div class="say"><h1>Want to fly?<br>Start here.</h1><p class="lede">Your first five steps, in plain words.</p></div>
   <a class="askbox" href="#plan"><span class="q">“How do I become a pilot?”</span> <span class="ask">Ask</span></a>
@@ -43,16 +43,35 @@
   </div>
 </section>
 
-<section class="open">
-  <h2>The full website opens soon</h2>
-  <p class="lead">My Pilot Plan will take you through each step: flight schools near you and their prices, a first flight, scholarships, answers to your questions and ground school. It will be at this same address, so save it.</p>
-  <p>Want to ask us something now? Write to <a href="mailto:marketing@mypilotplan.com">marketing@mypilotplan.com</a></p>
+<section class="open" id="join">
+  <h2>Join the waitlist</h2>
+  <p class="lead">The full website opens soon: flight schools near you and their prices, your first flight, scholarships, answers to your questions and ground school.</p>
+  <form class="join" action="https://app.kit.com/forms/10401703/subscriptions" method="post">
+    <label for="email">Your email</label>
+    <div class="row"><input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" required aria-describedby="get said"><button type="submit">Join the waitlist</button></div>
+    <p class="said" id="said" role="alert"></p>
+    <p class="fine" id="get">You’ll get our newsletter: an email when we open, tips for new students and our offers. It’s free, and every email has a link to stop. You need to be 13 or older.</p>
+    <details><summary>What happens with your email</summary><p>We use it for this newsletter only. Kit, the service that sends our emails, keeps the list for us. We don’t sell it. To be taken off, use the link in any email or write to contact@mypilotplan.com.</p></details>
+  </form>
+  <div class="joined" tabindex="-1" hidden><h3>Almost done: check your email</h3><p>We sent a message to <b></b>. Tap the button in it, and you’re on the list. Not there? Look in your spam folder.</p></div>
+  <p>Want to ask us something now? Write to <a href="mailto:contact@mypilotplan.com">contact@mypilotplan.com</a></p>
 </section>
 </main>
 <footer>
   <p><b>Built by pilots, for pilots.</b></p>
   <p>The rules, ages and training hours here come from the FAA, the U.S. government office for flying: Pilot’s Handbook of Aeronautical Knowledge, pages 1-17 to 1-20, and the federal flying rules, sections 61.1, 61.23, 61.83, 61.103 and 61.105. The cost is worked out from prices on flight schools’ own websites, read in December 2026. The rest, including the five steps, is our own. My Pilot Plan isn’t part of the FAA or backed by it.</p>
-  <p>No cookies, forms or trackers on this page.</p>
+  <p>No cookies or trackers on this page.</p>
 </footer>
+<script>
+/* Joins without leaving the page. Without this script the form still works: it opens Kit's own page. */
+(() => { const f = document.querySelector(".join"), b = f.querySelector("button"), said = f.querySelector(".said"), done = document.querySelector(".joined");
+  f.addEventListener("submit", async e => { e.preventDefault(); if (b.disabled) return; b.disabled = true; b.textContent = "One moment"; said.textContent = "";
+    try { const r = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" }, signal: AbortSignal.timeout(15000) }), d = await r.json();
+      if (d.status === "success") { done.querySelector("b").textContent = f.email.value.trim(); f.hidden = true; done.hidden = false; done.focus(); return; }
+      if (d.status === "quarantined" && /^https:\/\/([a-z]+\.)?(kit|convertkit)\.com\//.test(d.url || "")) { location.href = d.url; return; }
+      said.textContent = "That email didn’t work. Check the spelling and try again.";
+    } catch { said.textContent = "That didn’t go through. Try again in a minute, or write to contact@mypilotplan.com."; }
+    b.disabled = false; b.textContent = "Join the waitlist"; }); })();
+</script>
 </body>
 </html>

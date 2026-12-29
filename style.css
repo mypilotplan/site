@@ -23,7 +23,7 @@ a { color: var(--go); text-underline-offset: 3px; }
 /* first screen: the airplane on the ramp, the question, the red button. The next part shows a little at the bottom */
 .start { min-height: calc(100svh - 72px); display: grid; grid-template-rows: auto minmax(104px, 1fr) auto auto; padding-bottom: var(--s6); overflow: hidden; }
 .mast { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 0 var(--pad); min-height: 56px; }
-.name { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -.01em; } .name img { flex: none; margin-left: -4px; } .soon { font-size: var(--t-s); color: hsl(226 50% 28%); }
+.name { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -.01em; } .name img { flex: none; margin-left: -4px; } .soon { display: grid; place-items: center; min-height: 44px; font-size: var(--t-s); font-weight: 600; color: var(--ink); }
 .ramp { position: relative; margin: -56px 0 22px; padding: 56px max(0px, calc(50% - 15rem)) 0; display: flex; flex-direction: column; justify-content: flex-end; background: var(--g-sky); overflow: hidden; border-bottom: 2px solid var(--ink); }
 .land { position: absolute; left: 0; bottom: 0; width: 100%; height: 46%; } .far { fill: hsl(226 79% 88%); } .close { fill: hsl(226 77% 82%); }
 .side { position: relative; display: block; width: 92%; height: auto; margin: 0 0 -3px 5%; }
@@ -43,9 +43,17 @@ a { color: var(--go); text-underline-offset: 3px; }
 .know { display: grid; gap: var(--s3); }
 
 .open { padding: var(--s10) var(--pad) var(--s12); display: grid; gap: var(--s3); } .open a { display: inline-block; padding: 10px 0; margin: -10px 0; font-weight: 600; }
+/* the waitlist: the pen's blue, since red is only for Ask */
+.open { scroll-margin-top: 0; } [hidden] { display: none !important; }
+.join { display: grid; gap: var(--s2); margin: var(--s2) 0; } .join label { font-weight: 600; } .row { display: grid; gap: var(--s3); }
+.join input { width: 100%; min-width: 0; min-height: 56px; padding: 0 var(--s4); font: inherit; color: inherit; background: var(--paper); border: 2px solid var(--soft); border-radius: var(--r2); } .join input::placeholder { color: hsl(226 20% 45%); opacity: 1; }
+.join button { min-height: 56px; padding: 0 var(--s6); border: 0; border-radius: var(--r2); background: var(--go); color: #fff; font: 700 var(--t-l)/1.2 "Instrument Sans", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; transition: transform .16s var(--ease), background .16s; } .join button:active { transform: scale(.975); } .join button:disabled { opacity: .7; cursor: default; }
+.said { color: var(--ask2); font-weight: 600; } .said:empty { display: none; } .fine, .join details { font-size: var(--t-s); color: var(--soft); }
+summary { display: inline-block; padding: 10px 0; color: var(--go); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } summary::-webkit-details-marker { display: none; }
+.joined { display: grid; gap: var(--s2); margin: var(--s2) 0; padding: var(--s6); background: var(--sky); border-radius: var(--r2); outline: 0; } .joined b { overflow-wrap: anywhere; }
 footer { padding: var(--s6) var(--pad) calc(var(--s8) + env(safe-area-inset-bottom)); display: grid; gap: var(--s2); font-size: var(--t-s); color: var(--soft); border-top: 1px solid var(--line); }
 
-@media (hover: hover) { .askbox:hover .ask { background: var(--ask2); } }
+@media (hover: hover) { .askbox:hover .ask { background: var(--ask2); } .join button:hover { background: hsl(226 83% 40%); } }
 /* a press on Ask slides down to the answer, and the pen circles where to begin */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .plan:target .ring path { animation: pen .7s .55s cubic-bezier(.5, 0, .3, 1) both; } @keyframes pen { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } } }
 @media (max-width: 22.4375em) { :root { --t-m: 1.0625rem; --t-l: 1.125rem; --t-3xl: 2rem; } .paper li { gap: var(--s4); } }
@@ -59,7 +67,7 @@ footer { padding: var(--s6) var(--pad) calc(var(--s8) + env(safe-area-inset-bott
   .say, .askbox { position: relative; z-index: 1; width: var(--col); margin-left: var(--pad); } .say { padding: 0; }
   .plan { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s6) var(--s12); padding-top: var(--s12); padding-bottom: 64px; }
   .paper { grid-area: 1/2/3/3; margin: 0 0 7px; align-self: start; } .know { align-content: start; }
-  .open p, footer p { max-width: 40rem; }
+  .open p, footer p { max-width: 40rem; } .join { max-width: 40rem; } .joined { max-width: 40rem; } .row { grid-template-columns: minmax(0, 1fr) auto; }
 }
 @media (min-width: 62.5em) { :root { --col: 440px; --pad: max(48px, calc(50% - 560px)); --t-hero: 4.5rem; --t-3xl: 2.875rem; } .mast { min-height: 72px; } .say { padding-top: clamp(8px, 7svh, 80px); } .paper { padding: var(--s4) var(--s8) var(--s6) var(--s10); } .paper li { padding: 20px 0; } }
 @media (min-width: 40em) and (max-height: 31.25em) { :root { --t-hero: 2.6875rem; } .ask { min-height: 56px; } }
